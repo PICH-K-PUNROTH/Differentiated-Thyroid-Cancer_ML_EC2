@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Thyroid recurrence API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://<EC2_PUBLIC_IP>:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Schema",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/schema",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "schema"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Test 1 - high risk (expect Recurrence)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Age\": 58,\n  \"Gender\": \"M\",\n  \"Smoking\": \"Yes\",\n  \"Hx_Smoking\": \"Yes\",\n  \"Hx_Radiotherapy\": \"No\",\n  \"Thyroid_Function\": \"Euthyroid\",\n  \"Physical_Examination\": \"Multinodular goiter\",\n  \"Adenopathy\": \"Bilateral\",\n  \"Pathology\": \"Papillary\",\n  \"Focality\": \"Multi-Focal\",\n  \"Risk\": \"High\",\n  \"T\": \"T3b\",\n  \"N\": \"N1b\",\n  \"M\": \"M0\",\n  \"Stage\": \"II\",\n  \"Response\": \"Structural Incomplete\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Test 2 - low risk (expect No recurrence)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Age\": 27,\n  \"Gender\": \"F\",\n  \"Smoking\": \"No\",\n  \"Hx_Smoking\": \"No\",\n  \"Hx_Radiotherapy\": \"No\",\n  \"Thyroid_Function\": \"Euthyroid\",\n  \"Physical_Examination\": \"Single nodular goiter-left\",\n  \"Adenopathy\": \"No\",\n  \"Pathology\": \"Micropapillary\",\n  \"Focality\": \"Uni-Focal\",\n  \"Risk\": \"Low\",\n  \"T\": \"T1a\",\n  \"N\": \"N0\",\n  \"M\": \"M0\",\n  \"Stage\": \"I\",\n  \"Response\": \"Excellent\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Error - invalid category",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Age\": 27,\n  \"Gender\": \"X\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Error - not JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "hello"
+        }
+      }
+    }
+  ]
+}

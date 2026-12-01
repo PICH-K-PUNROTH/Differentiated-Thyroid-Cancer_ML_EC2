@@ -1,0 +1,114 @@
+{
+  "features": [
+    "Age",
+    "Gender",
+    "Smoking",
+    "Hx_Smoking",
+    "Hx_Radiotherapy",
+    "Thyroid_Function",
+    "Physical_Examination",
+    "Adenopathy",
+    "Pathology",
+    "Focality",
+    "Risk",
+    "T",
+    "N",
+    "M",
+    "Stage",
+    "Response"
+  ],
+  "allowed_values": {
+    "Gender": [
+      "F",
+      "M"
+    ],
+    "Smoking": [
+      "No",
+      "Yes"
+    ],
+    "Hx_Smoking": [
+      "No",
+      "Yes"
+    ],
+    "Hx_Radiotherapy": [
+      "No",
+      "Yes"
+    ],
+    "Thyroid_Function": [
+      "Euthyroid",
+      "Clinical Hyperthyroidism",
+      "Clinical Hypothyroidism",
+      "Subclinical Hyperthyroidism",
+      "Subclinical Hypothyroidism"
+    ],
+    "Physical_Examination": [
+      "Single nodular goiter-left",
+      "Multinodular goiter",
+      "Single nodular goiter-right",
+      "Normal",
+      "Diffuse goiter"
+    ],
+    "Adenopathy": [
+      "No",
+      "Right",
+      "Extensive",
+      "Left",
+      "Bilateral",
+      "Posterior"
+    ],
+    "Pathology": [
+      "Micropapillary",
+      "Papillary",
+      "Follicular",
+      "Hurthle cell"
+    ],
+    "Focality": [
+      "Uni-Focal",
+      "Multi-Focal"
+    ],
+    "Risk": [
+      "Low",
+      "Intermediate",
+      "High"
+    ],
+    "T": [
+      "T1a",
+      "T1b",
+      "T2",
+      "T3a",
+      "T3b",
+      "T4a",
+      "T4b"
+    ],
+    "N": [
+      "N0",
+      "N1a",
+      "N1b"
+    ],
+    "M": [
+      "M0",
+      "M1"
+    ],
+    "Stage": [
+      "I",
+      "II",
+      "III",
+      "IVA",
+      "IVB"
+    ],
+    "Response": [
+      "Excellent",
+      "Indeterminate",
+      "Biochemical Incomplete",
+      "Structural Incomplete"
+    ]
+  },
+  "age_range": [
+    15,
+    90
+  ],
+  "model": "Random Forest (tuned)",
+  "threshold": 0.5,
+  "positive_label": "Recurrence",
+  "trained_on_rows": 364
+}
